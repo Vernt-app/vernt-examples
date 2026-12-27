@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "collection": "samplegift",
+  "unit": "GRAM",
+  "fetchedAt": "2026-01-05T00:00:00Z",
+  "sourceUrl": "https://example.org/market",
+  "points": [
+    { "date": "2026-01-01", "floor": 1.2 },
+    { "date": "2026-01-02", "floor": 1.8 },
+    { "date": "2026-01-03", "floor": 2.4 },
+    { "date": "2026-01-04", "floor": 2.6 },
+    { "date": "2026-01-05", "floor": null }
+  ]
+}

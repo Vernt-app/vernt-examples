@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Gift · VERNT Mini App</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><strong>VERNT</strong><span>Synthetic data</span></header>
+    <h1>Sample Gift</h1>
+    <p>Collection floor observations</p>
+    <label for="scenario">Preview state</label>
+    <select id="scenario">
+      <option value="ready">Observations</option>
+      <option value="loading">Loading</option>
+      <option value="empty">Empty</option>
+      <option value="error">Error</option>
+    </select>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <noscript>Enable JavaScript to view simulated observations.</noscript>
+    <section id="report" hidden aria-label="Market summary">
+      <dl>
+        <div><dt>Median floor</dt><dd id="median"></dd></div>
+        <div><dt>Observed range</dt><dd id="range"></dd></div>
+      </dl>
+      <table>
+        <caption>Daily observations</caption>
+        <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Floor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="as-of"></p>
+    </section>
+    <footer>Fictional prices for an offline demo. Missing quotes are excluded from the median.</footer>
+  </main>
+</body>
+</html>

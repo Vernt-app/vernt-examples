@@ -49,14 +49,14 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm test
-      - name: Test the public SDK archive with synthetic responses
+      - name: Verify the npm SDK archive and test with synthetic responses
         shell: bash
         run: |
           set -euo pipefail
           sdk="$RUNNER_TEMP/sdk"
           mkdir "$sdk"
           curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
-            -o "$sdk/vernt-app-sdk-0.2.0.tgz" https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
+            -o "$sdk/vernt-app-sdk-0.2.0.tgz" https://registry.npmjs.org/@vernt-app/sdk/-/sdk-0.2.0.tgz
           echo "83df68365f1a790572ee8da29520fc6ad182532c5253687006f5afad7bea4fe4  $sdk/vernt-app-sdk-0.2.0.tgz" | sha256sum --check
           npm install --ignore-scripts --offline --no-save --package-lock=false --no-audit --no-fund "$sdk/vernt-app-sdk-0.2.0.tgz"
           npm run sdk:test

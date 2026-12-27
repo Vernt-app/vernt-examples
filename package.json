@@ -5,7 +5,16 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "node demo.mjs"
+    "demo": "node demo.mjs",
+    "node": "node examples/run.mjs node",
+    "prices": "node examples/run.mjs prices",
+    "bot": "node examples/run.mjs bot",
+    "wallet": "node examples/run.mjs wallet",
+    "watchlist": "node examples/run.mjs watchlist",
+    "rate-limit": "node examples/run.mjs rate-limit",
+    "mini-app": "node mini-app/server.mjs",
+    "sdk:test": "node --test integration/sdk.mjs",
+    "live": "node examples/live.mjs"
   },
   "engines": {
     "node": ">=20"

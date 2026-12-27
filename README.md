@@ -39,14 +39,16 @@ The [runner](examples/run.mjs) injects a [fixture client](fixtures/client.mjs) i
 
 ## Exercise an installed SDK offline
 
-Install a local SDK tarball, replacing the path with your actual package.
+Install the [VERNT SDK 0.2.0 release](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) in this directory with Node.js 20+. The download requires internet access. The tests run offline.
 
 ```bash
-npm install --no-save --package-lock=false /path/to/vernt-app-sdk.tgz
+npm install --ignore-scripts --no-save --package-lock=false https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
 npm run sdk:test
 ```
 
-After publication, the registry alternative is `npm install --no-save --package-lock=false @vernt-app/sdk`. The [integration tests](integration/sdk.mjs) inject a synthetic 429 and price history, catalog, market and wallet responses. They check the GET path, retry delay, computed median and fixture compatibility with the SDK. External fetch is blocked during testing.
+Once npm is listed in the release notes, the registry alternative is `npm install --ignore-scripts --no-save --package-lock=false @vernt-app/sdk@0.2.0`. CI checks the archive's SHA-256 before installation.
+
+The [integration tests](integration/sdk.mjs) inject a synthetic 429 and price history, catalog, market and wallet responses. They check the GET path, retry delay, computed median and fixture compatibility with the SDK. External fetch is blocked during testing.
 
 ## Optional public reads
 

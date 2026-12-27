@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "name": "Demo Comet",
+      "slug": "demo-comet",
+      "unit": "TON",
+      "observedPrices": [
+        1.2,
+        1.8,
+        2.4,
+        2.6
+      ]
+    }
+  ]
+}

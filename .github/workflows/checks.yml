@@ -49,3 +49,20 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm test
+      - name: Test the public SDK archive with synthetic responses
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Until npm publication, verify the reviewed public source without a GitHub token.
+          sdk="$RUNNER_TEMP/sdk"
+          mkdir "$sdk"
+          curl --fail --silent --show-error --retry 3 --proto '=https' \
+            -o "$sdk/src.tar.gz" https://codeload.github.com/Vernt-app/vernt-sdk/tar.gz/7a087d5f93510c354aa089a1d80ff25f587f0956
+          (
+            cd "$sdk"
+            echo '230a62b51eca4fed717cd544fe6569dbb153d207108b8618f9f6f70b54b80e79  src.tar.gz' | sha256sum --check
+            tar -xzf src.tar.gz --strip-components=1
+            npm pack --ignore-scripts --offline --silent
+          )
+          npm install --ignore-scripts --offline --no-save --package-lock=false --no-audit --no-fund "$sdk/vernt-app-sdk-0.2.0.tgz"
+          npm run sdk:test
